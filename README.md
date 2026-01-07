@@ -1,5 +1,19 @@
 # PINCache
 
+> **🔧 Xcode 16 + iOS 12 Compatibility Fork**  
+> This fork fixes compilation errors in PINCache 3.0.1-beta.7 when building with Xcode 16 for iOS 12 deployment targets.  
+> 
+> **What's Fixed:**  
+> - ✅ 11 block type casting errors (Xcode 16 stricter type checking)  
+> - ✅ iOS 9.0 minimum deployment (Xcode 16 removed `libarclite` for iOS 8.0)  
+> - ✅ Verified build with Xcode 16.2 targeting iOS 12.5  
+>
+> **Usage:** `github "GruntyGunner/PINCache" "fix/xcode16-ios12-support"`  
+> **Details:** See [XCODE16_IOS12_FIX.md](XCODE16_IOS12_FIX.md) for complete documentation  
+> **Upstream:** [pinterest/PINCache](https://github.com/pinterest/PINCache)
+
+---
+
 [![CocoaPods](https://img.shields.io/cocoapods/v/PINCache.svg)](http://cocoadocs.org/docsets/PINCache/)
 [![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat)](https://github.com/Carthage/Carthage)
 [![Build status](https://badge.buildkite.com/03e247305c96c3371f2ff2766e9c8c1efdd5fdb3a7eceaff43.svg?branch=master&style=flat)](https://buildkite.com/pinterest/pincache)

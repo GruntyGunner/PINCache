@@ -118,7 +118,7 @@ static NSString * const PINCacheSharedName = @"PINCacheShared";
         return;
     
     [self.operationQueue scheduleOperation:^{
-        [self->_memoryCache objectForKeyAsync:key completion:^(PINMemoryCache *memoryCache, NSString *memoryCacheKey, id memoryCacheObject) {
+        [self->_memoryCache objectForKeyAsync:key completion:(PINCacheObjectBlock)^(PINMemoryCache *memoryCache, NSString *memoryCacheKey, id memoryCacheObject) {
             if (memoryCacheObject) {
                 // Update file modification date. TODO: make this a separate method?
                 [self->_diskCache fileURLForKeyAsync:memoryCacheKey completion:^(NSString * _Nonnull key, NSURL * _Nullable fileURL) {}];
@@ -271,7 +271,7 @@ static NSString * const PINCacheSharedName = @"PINCacheShared";
 {
     __block NSUInteger byteCount = 0;
     
-    [_diskCache synchronouslyLockFileAccessWhileExecutingBlock:^(PINDiskCache *diskCache) {
+    [_diskCache synchronouslyLockFileAccessWhileExecutingBlock:(PINCacheBlock)^(PINDiskCache *diskCache) {
         byteCount = diskCache.byteCount;
     }];
     
